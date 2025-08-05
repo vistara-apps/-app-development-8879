@@ -13,15 +13,20 @@ function App() {
   return (
     <Router>
       <div className="min-h-screen">
+        <a href="#main-content" className="skip-link">
+          Skip to main content
+        </a>
         <Header isAuthenticated={isAuthenticated} setIsAuthenticated={setIsAuthenticated} />
-        <Routes>
+        <main id="main-content">
+          <Routes>
           <Route path="/" element={
             isAuthenticated ? <Dashboard /> : <Landing setIsAuthenticated={setIsAuthenticated} />
           } />
           <Route path="/promotion" element={<Promotion />} />
           <Route path="/insights" element={<Insights />} />
           <Route path="/partnerships" element={<Partnerships />} />
-        </Routes>
+          </Routes>
+        </main>
       </div>
     </Router>
   );
