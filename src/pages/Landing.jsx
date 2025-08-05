@@ -37,8 +37,9 @@ const Landing = ({ setIsAuthenticated }) => {
             className="btn" 
             style={{ fontSize: '1.125rem', padding: '16px 32px' }}
             onClick={() => setIsAuthenticated(true)}
+            aria-label="Get started with Farcaster Booster"
           >
-            <Zap size={20} />
+            <Zap size={20} aria-hidden="true" />
             Get Started
           </button>
         </div>
@@ -80,6 +81,7 @@ const Landing = ({ setIsAuthenticated }) => {
               className="btn" 
               style={{ fontSize: '1.125rem', padding: '16px 32px' }}
               onClick={() => setIsAuthenticated(true)}
+              aria-label="Start your first campaign"
             >
               Start Your Campaign
             </button>

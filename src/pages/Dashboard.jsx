@@ -1,5 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { TrendingUp, Users, Target, DollarSign, Eye, Heart, Share } from 'lucide-react';
+import MetricCard from '../components/MetricCard';
+import SimpleChart from '../components/SimpleChart';
 
 const Dashboard = () => {
   const [metrics, setMetrics] = useState({
@@ -39,6 +41,16 @@ const Dashboard = () => {
     }
   ]);
 
+  const [chartData] = useState([
+    { label: 'Mon', value: 1200 },
+    { label: 'Tue', value: 1900 },
+    { label: 'Wed', value: 3000 },
+    { label: 'Thu', value: 2500 },
+    { label: 'Fri', value: 3200 },
+    { label: 'Sat', value: 2800 },
+    { label: 'Sun', value: 3500 }
+  ]);
+
   const getStatusClass = (status) => {
     switch (status) {
       case 'active': return 'status-active';
@@ -56,39 +68,48 @@ const Dashboard = () => {
       </div>
 
       {/* Key Metrics */}
+      <div className="grid grid-2" style={{ marginBottom: '32px', gap: '24px' }}>
+        <MetricCard
+          title="Total Views"
+          value={metrics.totalViews}
+          icon={Eye}
+          trend="up"
+          trendValue="+12.5%"
+          color="blue"
+        />
+        <MetricCard
+          title="Engagement Rate"
+          value={metrics.engagement}
+          icon={Heart}
+          format="percentage"
+          trend="up"
+          trendValue="+2.1%"
+          color="green"
+        />
+        <MetricCard
+          title="Conversions"
+          value={metrics.conversions}
+          icon={Target}
+          trend="up"
+          trendValue="+8.3%"
+          color="orange"
+        />
+        <MetricCard
+          title="Revenue"
+          value={metrics.revenue}
+          icon={DollarSign}
+          format="currency"
+          trend="up"
+          trendValue="+15.2%"
+          color="primary"
+        />
+      </div>
+
+      {/* Charts and Quick Actions */}
       <div className="grid grid-2" style={{ marginBottom: '32px' }}>
         <div className="card">
-          <h2 style={{ marginBottom: '24px', fontSize: '1.25rem' }}>Key Metrics</h2>
-          <div className="grid grid-2">
-            <div className="metric">
-              <div className="metric-value">{metrics.totalViews.toLocaleString()}</div>
-              <div className="metric-label">
-                <Eye size={16} style={{ display: 'inline', marginRight: '4px' }} />
-                Total Views
-              </div>
-            </div>
-            <div className="metric">
-              <div className="metric-value">{metrics.engagement}%</div>
-              <div className="metric-label">
-                <Heart size={16} style={{ display: 'inline', marginRight: '4px' }} />
-                Engagement Rate
-              </div>
-            </div>
-            <div className="metric">
-              <div className="metric-value">{metrics.conversions}</div>
-              <div className="metric-label">
-                <Target size={16} style={{ display: 'inline', marginRight: '4px' }} />
-                Conversions
-              </div>
-            </div>
-            <div className="metric">
-              <div className="metric-value">${metrics.revenue}</div>
-              <div className="metric-label">
-                <DollarSign size={16} style={{ display: 'inline', marginRight: '4px' }} />
-                Revenue
-              </div>
-            </div>
-          </div>
+          <h2 style={{ marginBottom: '24px', fontSize: '1.25rem' }}>Weekly Performance</h2>
+          <SimpleChart data={chartData} type="line" height={200} />
         </div>
 
         <div className="card">
